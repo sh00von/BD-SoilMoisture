@@ -1,0 +1,95 @@
+# BD-SoilMoisture Master Configuration (v2 — Q1 Peer-Review Hardened)
+
+project:
+  name: "BD-SoilMoisture"
+  version: "2.0-pre-execution"
+  gee_project: "gen-lang-client-0155629973"
+  gee_asset_root: "projects/gen-lang-client-0155629973/assets/bd_soilmoisture"
+  drive_export_folder: "BD_SoilMoisture_Exports"
+
+temporal:
+  prototype_year: 2023
+  start_date: "2015-04-01"           # SMAP operational start (2015-03-31)
+  end_date: "2025-12-31"             # Full years through 2025 (extendable to present)
+  climatology_start: 2016            # 10 complete calendar years (avoids partial-2015 step)
+  climatology_end: 2025
+  smap_major_outages:
+    - ["2019-06-19", "2019-07-23"]   # 5-week SMAP safe-mode outage
+
+spatial_grid:
+  description: "0.01 deg (~1 km) regular geographic grid"
+  crs: "EPSG:4326"
+  resolution_deg: 0.01
+  bbox: [88.00, 20.50, 92.75, 26.70] # [xmin, ymin, xmax, ymax]
+  crs_transform: [0.01, 0, 88.00, 0, -0.01, 26.70]
+  width: 475
+  height: 620
+  boundary_source_gee: "USDOS/LSIB_SIMPLE/2017"
+  boundary_country_name: "Bangladesh"
+  boundary_public_file: "data/raw/bd_boundary.geojson"
+
+collections:
+  # Primary SAR & Passive Microwave
+  s1_grd_linear: "COPERNICUS/S1_GRD_FLOAT"
+  s1_grd_db: "COPERNICUS/S1_GRD"
+  smap_v6: "NASA/SMAP/SPL3SMP_E/006"         # Exclusive SMAP source (R19 backfilled to 2015)
+  smap_v5_legacy: "NASA/SMAP/SPL3SMP_E/005"  # Audited in Phase 0 only, not merged
+
+  # Optical / Thermal (MOD11A1 evaluated strictly in Phase 2 Clear-vs-Cloudy ablation)
+  modis_ndvi: "MODIS/061/MOD13A2"
+  modis_lst_daily: "MODIS/061/MOD11A1"
+  modis_lst_8day: "MODIS/061/MOD11A2"
+
+  # Static & Dynamic Ancillary
+  srtm: "USGS/SRTMGL1_003"
+  soilgrids_sand: "projects/soilgrids-isric/sand_mean"
+  soilgrids_clay: "projects/soilgrids-isric/clay_mean"
+  soilgrids_soc: "projects/soilgrids-isric/soc_mean"
+  dynamic_world: "GOOGLE/DYNAMICWORLD/V1"
+  worldcover: "ESA/WorldCover/v200"
+  jrc_water: "JRC/GSW1_4/GlobalSurfaceWater"
+  jrc_yearly: "JRC/GSW1_4/YearlyHistory"
+  intertidal: "UQ/murray/Intertidal/v1_1/global_intertidal"
+
+  # Independent Precipitation for Phase 3 Daily 0-5 cm Wetting/Drydown Fusion
+  gpm_imerg: "NASA/GPM_L3/IMERG_V07"
+  chirps_daily: "UCSB-CHG/CHIRPS/DAILY"
+
+  # Validation Only (NEVER used as ML predictors!)
+  era5_land_hourly: "ECMWF/ERA5_LAND/HOURLY"          # Sampled at 00:00 UTC (06:00 BST)
+  gldas_noah: "NASA/GLDAS/V021/NOAH/G025/T3H"         # Sampled at 00:00 UTC, /100 -> m3/m3
+
+preprocessing:
+  s1_angle_min: 30.0
+  s1_angle_max: 45.5
+  s1_ref_angle_deg: 38.0
+  rtc_slope_threshold_deg: 5.0
+  # Wind-resilient open water mask (at 20-30 m before aggregation)
+  open_water_vh_db: -21.5
+  open_water_vv_db: -16.0
+  # Emergent flooded paddy double-bounce detector (over cropland)
+  paddy_pre_vv_db: -15.5
+  paddy_pre_vh_db: -21.0
+  paddy_surge_dvv_db: 4.5
+  paddy_min_vv_db: -10.5
+  paddy_min_vv_vh_diff_db: 8.5
+  # 0.01 deg aggregation thresholds
+  max_water_frac_1km: 0.25
+  degraded_water_frac_1km: 0.05
+  soil_moisture_min: 0.02
+  soil_moisture_max_organic: 0.65
+
+validation:
+  cv_block_size_km: 120
+  cv_buffer_km: 40
+  tc_min_samples_primary: 200
+  tc_min_samples_flagged: 100
+  tc_bootstrap_replicates: 1000
+  tc_bootstrap_block_days: 10
+
+encoding:
+  sm_scale_factor: 0.0001
+  sm_add_offset: 0.0
+  sm_valid_range_packed: [200, 6500]
+  sm_nodata_int16: -9999
+  qc_nodata_uint8: 255

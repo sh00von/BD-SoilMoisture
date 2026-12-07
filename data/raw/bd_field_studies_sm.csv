@@ -1,0 +1,6 @@
+site_id,region,lat,lon,soil_texture,regime,lit_dry_min,lit_dry_max,lit_monsoon_min,lit_monsoon_max,lit_depth_cm,reference_note
+BRRI_Gazipur,Madhupur Terrace (Gazipur),23.99,90.41,Silty clay loam,Irrigated Boro / Rainfed Aman rice,0.18,0.36,0.4,0.56,0-15 (converted via bulk density ~1.35 g/cm3),BRRI / BARI Gazipur agro-meteorological rice field trials
+BAU_Mymensingh,Old Brahmaputra Floodplain (Mymensingh),24.725,90.435,Silt loam,Double-cropped Boro-Aman alluvial plain,0.2,0.38,0.42,0.58,0-15 (bulk density ~1.30 g/cm3),BAU Soil Science / Irrigation & Water Management field trials
+Barind_Rajshahi,"High Barind Tract (Godagari / Tanore, Rajshahi)",24.58,88.53,Heavy clay / silty clay,"Drought-prone terrace (dry Rabi/pre-monsoon, wet Aman)",0.12,0.28,0.36,0.52,0-15 (bulk density ~1.45 g/cm3),Barind drought & conservation agriculture field studies
+Khulna_Polder,"Ganges Tidal Floodplain (Batiaghata / Dacope, Khulna)",22.72,89.52,Clay / silty clay,Tidal polder (saline fallow dry / Aman wet),0.22,0.38,0.42,0.58,0-15 (bulk density ~1.32 g/cm3),Coastal polder dry-season rabi & salinity management studies
+Sylhet_Haor_Margin,Sylhet Basin Margin (Sunamganj / Sylhet),24.91,91.55,Silty clay / peat-alluvial,Single-crop Boro haor margin (inundated monsoon),0.24,0.42,0.44,0.6,0-15,Sylhet haor wetland hydrology & Boro water-balance studies

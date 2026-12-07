@@ -1,0 +1,13 @@
+earthengine-api>=1.0.0
+geemap>=0.32.0
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+scikit-learn>=1.4.0
+xarray>=2024.2.0
+rioxarray>=0.15.0
+netCDF4>=1.6.5
+geopandas>=0.14.0
+pyyaml>=6.0.1
+matplotlib>=3.8.0
+tqdm>=4.66.0
